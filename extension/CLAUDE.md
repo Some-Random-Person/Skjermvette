@@ -29,5 +29,8 @@ Loaded when working in `extension/`. General rules are in the root `CLAUDE.md`; 
 - **The browser keeps the dynamic rules**, so the last list stays in force while the agent can't be reached and after a restart (decided by the user on 2026-10-20, instead of blocking everything). A list that isn't valid is ignored.
 - The blocked page is in `web_accessible_resources`, so websites can tell the extension is installed.
 
+## Store texts (`store/`)
+- `privacy-policy.md` and `listing.md` (single purpose, permission justifications, data usage) are drafts for the Chrome Web Store and Edge Add-ons. A change to what the extension reads, sends or asks permission for must be reflected in both.
+
 ## Not done yet
 - Force-installing it, and blocking developer mode. On Windows outside an Active Directory or Entra ID domain, Chrome and Edge only force-install extensions from the Chrome Web Store and Edge Add-ons (their policy docs), so it has to be published there first (the user's job). Blocking developer mode before then would turn off the unpacked extension itself (decided by the user on 2026-10-29). The installer already turns off private windows.
