@@ -21,7 +21,7 @@ export function ChildPage() {
 
   return (
     <>
-      <Link to="/" className="back">
+      <Link to="/dashboard" className="back">
         ← {t("child.back")}
       </Link>
       <ErrorText error={error} />

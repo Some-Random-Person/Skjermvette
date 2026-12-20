@@ -34,7 +34,7 @@ export function ConfirmEmailChangePage() {
         <p className="muted">{t("common.loading")}</p>
       )}
       {me ? (
-        <Link to="/">{t("confirmEmailChange.toDashboard")}</Link>
+        <Link to="/dashboard">{t("confirmEmailChange.toDashboard")}</Link>
       ) : (
         <Link to="/login">{t("login.backToLogin")}</Link>
       )}

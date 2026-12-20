@@ -19,7 +19,7 @@ export function RulesTab() {
     });
     if (!confirmed) return;
     await api.deleteChild(child.id);
-    navigate("/");
+    navigate("/dashboard");
   };
 
   return (

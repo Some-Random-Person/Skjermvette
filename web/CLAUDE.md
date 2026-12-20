@@ -6,7 +6,7 @@ Loaded when working in `web/`. General rules are in the root `CLAUDE.md`.
 - React + Vite + TypeScript, with React Router for pages. Plain CSS in `src/index.css` with CSS variables. No CSS framework.
 - The production build (`npm run build`) goes into `src/Skjermvette.Server/wwwroot` (gitignored), and the server serves it.
 - Development: `npm run dev` (port 5173) forwards `/api` and `/hubs` to the server on port 5131, so the auth cookie stays same-origin.
-- Pages: sign in (password, then the code from the authenticator app, email or a recovery code) / register, forgot password, the pages linked from emails (confirm email, confirm email change, reset password), children overview, child (Today / Rules / Devices tabs), add child, apps (catalog, identifiers, "not recognised yet"), settings (name, email, password, sign-in security, appearance, delete account).
+- Pages: the public homepage at `/` (#30), sign in (password, then the code from the authenticator app, email or a recovery code) / register, forgot password, the pages linked from emails (confirm email, confirm email change, reset password), and the dashboard under `/dashboard`: children overview, child (Today / Rules / Devices tabs, `/dashboard/children/{id}/…`), add child, apps (`/dashboard/apps`: catalog, identifiers, "not recognised yet"), settings (`/dashboard/settings`: name, email, password, sign-in security, appearance, delete account). The old paths (`/children/…`, `/apps`, `/settings`) redirect to the new ones; `/login` and the pages linked from emails stay where they are.
 - **npm packages (approved):** `react`, `react-dom`, `react-router`, plus dev tooling: `vite`, `@vitejs/plugin-react`, `typescript`, `@types/*`, `eslint` 9, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `prettier`. Anything else: ask first.
 
 ## Rules
@@ -21,6 +21,13 @@ Loaded when working in `web/`. General rules are in the root `CLAUDE.md`.
 - **Confirmations** use `useConfirm()` (the in-page dialog), never the browser's `confirm()`.
 - **Picking an app** from a list uses `AppPicker` (search with suggestions), not a long `<select>`.
 - Explanations parents need, such as the offline allowance, are written in plain language, with an example.
+
+## Homepage
+- `src/pages/HomePage.tsx` with its own stylesheet in `src/home/` (`home.css`, `tokens.css`, `base.css`), designed with the Hallmark skill (Coral theme). **The one exception to the palette rule above:** the homepage has its own warm, light-only palette (`--color-*` in `src/home/tokens.css`) and ignores the theme switch.
+  - Every homepage rule is scoped under `.home` (tokens on `:is(.home, :root:has(.home))`), because Vite puts all CSS in one bundle. Never add an unscoped rule there, or it leaks into the dashboard.
+  - Font: Schibsted Grotesk (SIL OFL, licence in `public/fonts/OFL.txt`), served from `public/fonts/`; never from a font CDN, which would send visitors' requests elsewhere.
+  - Pictures are real dashboard screenshots in `public/home/` (desktop and `-phone` crops), taken with demo data (child "Ella", two fake Windows PCs). Retake them when the Today, Rules or Devices views change visibly.
+  - A signed-in parent sees "Go to dashboard" instead of "Sign in".
 
 ## Data
 - `src/api/client.ts` is a fetch wrapper; its errors carry the ProblemDetails message, and a 401 sends the user to sign-in.

@@ -7,7 +7,7 @@ export function NewChildPage() {
   const navigate = useNavigate();
   return (
     <>
-      <Link to="/" className="back">
+      <Link to="/dashboard" className="back">
         ← {t("child.back")}
       </Link>
       <h1>{t("rules.newTitle")}</h1>
@@ -16,7 +16,7 @@ export function NewChildPage() {
         submitLabel={t("rules.create")}
         onSubmit={async (request) => {
           const child = await api.createChild(request);
-          navigate(`/children/${child.id}/devices`);
+          navigate(`/dashboard/children/${child.id}/devices`);
         }}
       />
     </>
