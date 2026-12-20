@@ -21,7 +21,7 @@ export function LoginPage() {
   /** The password was right; the second step the server asks for. */
   const [secondStep, setSecondStep] = useState<TwoFactorMethod>();
 
-  if (me) return <Navigate to="/" replace />;
+  if (me) return <Navigate to="/dashboard" replace />;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();

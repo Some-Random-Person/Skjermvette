@@ -264,7 +264,7 @@ Start the server in one terminal. It uses a SQLite file, `src/Skjermvette.Server
 dotnet run --project src/Skjermvette.Server --launch-profile http
 ```
 
-Start the dashboard in another, then open **http://localhost:5173**. Vite reloads on every change and forwards API calls to the server:
+Start the dashboard in another, then open **http://localhost:5173** (the homepage; the dashboard itself is at `/dashboard`). Vite reloads on every change and forwards API calls to the server:
 
 ```bash
 npm run dev --prefix web
@@ -276,7 +276,7 @@ The page the server opens by itself (http://localhost:5131) only shows the dashb
 
 In development, **emails aren't sent**: each one is written as a file to `src/Skjermvette.Server/emails/`. Open the newest `.eml` file in a text editor or mail program.
 
-1. Register at http://localhost:5173. Any email address works; the password needs at least 10 characters.
+1. Register at http://localhost:5173/login. Any email address works; the password needs at least 10 characters.
 2. Open the confirmation email and follow its link (links point at the Vite dev server, so keep it running).
 3. Sign in. The second step's code is in the newest email.
 4. Add a child, set its rules, and pair devices from its Devices tab.

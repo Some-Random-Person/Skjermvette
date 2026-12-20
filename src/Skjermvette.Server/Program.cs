@@ -207,7 +207,7 @@ app.MapAppEndpoints();
 app.MapDeviceEndpoints();
 app.MapHub<BudgetHub>(BudgetHub.Path);
 
-// Dashboard routes like /children/{id}/today are handled in the browser; unknown API paths stay 404.
+// The homepage (/) and dashboard routes like /dashboard/children/{id}/today are handled in the browser; unknown API paths stay 404.
 app.MapFallback("/api/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 

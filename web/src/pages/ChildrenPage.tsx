@@ -22,7 +22,7 @@ export function ChildrenPage() {
     <>
       <div className="page-header">
         <h1>{t("children.title")}</h1>
-        <Link to="/children/new" className="button primary">
+        <Link to="/dashboard/children/new" className="button primary">
           {t("children.add")}
         </Link>
       </div>
@@ -41,7 +41,7 @@ export function ChildrenPage() {
 function ChildCard({ child, today }: { child: Child; today: Today }) {
   const online = today.devices.filter((d) => d.isOnline).length;
   return (
-    <Link to={`/children/${child.id}/today`} className="card child-card">
+    <Link to={`/dashboard/children/${child.id}/today`} className="card child-card">
       <h2>{child.name}</h2>
       <Meter used={today.totalUsedMinutes} total={today.totalLimitMinutes} />
       <p>
